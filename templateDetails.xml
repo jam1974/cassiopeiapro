@@ -1,0 +1,1029 @@
+<?xml version='1.0' encoding='utf-8'?>
+<extension type="template" client="site" method="upgrade">
+  <name>cassiopeia_pro</name>
+  <version>1.0.0-rc.1</version>
+  <creationDate>2026-12</creationDate>
+  <author>Oliver Jentschel</author>
+  <authorEmail>kontakt@jentschel.de</authorEmail>
+  <authorUrl>https://cassiopeiapro.jentschel.com</authorUrl>
+  <license>GNU General Public License version 2 or later</license>
+  <description>TPL_CASSIOPEIA_PRO_XML_DESCRIPTION</description>
+  <inheritable>0</inheritable>
+  <parent>cassiopeia</parent>
+  <namespace path="src">CassiopeiaPro\Template</namespace>
+  <files>
+    <filename>templateDetails.xml</filename>
+    <folder>html</folder>
+    <filename>index.php</filename>
+    <folder>src</folder>
+    <folder>config</folder>
+    <folder>layouts</folder>
+    <filename>joomla.asset.json</filename>
+  </files>
+  <media folder="media" destination="templates/site/cassiopeia_pro">
+    <folder>css</folder>
+    <folder>js</folder>
+  </media>
+  <languages folder="language">
+    <language tag="de-DE">de-DE/tpl_cassiopeia_pro.ini</language>
+    <language tag="de-DE">de-DE/tpl_cassiopeia_pro.sys.ini</language>
+    <language tag="en-GB">en-GB/tpl_cassiopeia_pro.ini</language>
+    <language tag="en-GB">en-GB/tpl_cassiopeia_pro.sys.ini</language>
+  </languages>
+  <positions>
+    <position>topbar</position>
+    <position>below-top</position>
+    <position>menu</position>
+    <position>search</position>
+    <position>banner</position>
+    <position>top-a</position>
+    <position>top-b</position>
+    <position>main-top</position>
+    <position>main-bottom</position>
+    <position>breadcrumbs</position>
+    <position>sidebar-left</position>
+    <position>sidebar-right</position>
+    <position>bottom-a</position>
+    <position>bottom-b</position>
+    <position>footer</position>
+    <position>debug</position>
+  </positions>
+  <config>
+    <fields name="params" addfieldprefix="CassiopeiaPro\Template\Site\Field" addruleprefix="CassiopeiaPro\Template\Site\Rule">
+      <fieldset name="control_center" label="TPL_CP_CENTER">
+        <field name="cp_control_center" type="cpcontrolcenter" label="TPL_CP_CENTER" hiddenLabel="true" />
+      </fieldset>
+      <fieldset name="advanced">
+        <field name="brand" type="radio" label="TPL_CASSIOPEIA_BRAND_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="0">JNO</option>
+          <option value="1">JYES</option>
+        </field>
+        <field name="logoFile" type="media" label="TPL_CASSIOPEIA_LOGO_LABEL" showon="brand:1" />
+        <field name="siteTitle" type="text" label="TPL_CASSIOPEIA_TITLE" showon="brand:1" />
+        <field name="siteDescription" type="text" label="TPL_CASSIOPEIA_TAGLINE_LABEL" showon="brand:1" />
+        <field name="useFontScheme" type="groupedlist" label="TPL_CASSIOPEIA_FONT_LABEL" default="0" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="0">JNONE</option>
+          <group label="TPL_CASSIOPEIA_FONT_SYSTEM">
+            <option value="system">TPL_CASSIOPEIA_FONT_SYSTEM_SELECT</option>
+          </group>
+          <group label="TPL_CASSIOPEIA_FONT_GROUP_LOCAL">
+            <option value="media/templates/site/cassiopeia/css/global/fonts-local_roboto.css">Roboto (local)</option>
+          </group>
+        </field>
+        <field name="systemFontBody" type="list" label="TPL_CASSIOPEIA_FONT_SYSTEM_BODY" default="" showon="useFontScheme:system" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="">JSELECT</option>
+          <option value="Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_TRANSITIONAL</option>
+          <option value="'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_OLDSTYLE</option>
+          <option value="Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_HUMANIST</option>
+          <option value="Avenir, 'Avenir Next LT Pro', Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_GEOMETRIC</option>
+          <option value="Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_CLASSICAL</option>
+          <option value="Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_GROTESQUE</option>
+          <option value="'Nimbus Mono PS', 'Courier New', 'Cutive Mono', monospace">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_MONOSPACE</option>
+          <option value="ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_CODE</option>
+          <option value="Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_INDUSTRIAL</option>
+          <option value="ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_ROUNDED</option>
+          <option value="Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_SLAB</option>
+          <option value="Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_ANTIQUE</option>
+          <option value="Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_DIDONE</option>
+          <option value="'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_HANDWRITTEN</option>
+        </field>
+        <field name="systemFontHeading" type="list" label="TPL_CASSIOPEIA_FONT_SYSTEM_HEADING" default="" showon="useFontScheme:system" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="">JSELECT</option>
+          <option value="Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_TRANSITIONAL</option>
+          <option value="'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_OLDSTYLE</option>
+          <option value="Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_HUMANIST</option>
+          <option value="Avenir, 'Avenir Next LT Pro', Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_GEOMETRIC</option>
+          <option value="Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_CLASSICAL</option>
+          <option value="Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_GROTESQUE</option>
+          <option value="'Nimbus Mono PS', 'Courier New', 'Cutive Mono', monospace">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_MONOSPACE</option>
+          <option value="ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_CODE</option>
+          <option value="Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_INDUSTRIAL</option>
+          <option value="ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_ROUNDED</option>
+          <option value="Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_SLAB</option>
+          <option value="Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_ANTIQUE</option>
+          <option value="Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_DIDONE</option>
+          <option value="'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_HANDWRITTEN</option>
+        </field>
+        <field name="noteFontScheme" type="note" description="TPL_CP_FONT_LOCAL_NOTE" class="alert alert-info" />
+        <field name="colorName" type="list" label="TPL_CASSIOPEIA_COLOR_NAME_LABEL" default="colors_standard" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="colors_standard">TPL_CASSIOPEIA_COLOR_NAME_STANDARD</option>
+          <option value="colors_alternative">TPL_CASSIOPEIA_COLOR_NAME_ALTERNATIVE</option>
+        </field>
+        <field name="fluidContainer" type="radio" label="TPL_CASSIOPEIA_FLUID_LABEL" description="TPL_CP_FLUID_DESC" default="0" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="0">TPL_CASSIOPEIA_STATIC</option>
+          <option value="1">TPL_CASSIOPEIA_FLUID</option>
+        </field>
+        <field name="stickyHeader" type="radio" label="TPL_CASSIOPEIA_STICKY_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="0">JNO</option>
+          <option value="1">JYES</option>
+        </field>
+        <field name="backTop" type="radio" label="TPL_CASSIOPEIA_BACKTOTOP_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+          <option value="0">JNO</option>
+          <option value="1">JYES</option>
+        </field>
+      </fieldset>
+      <fieldset name="colors" label="TPL_CP_COLORS">
+        <field name="cp_body_bg" type="color" label="TPL_CP_BODY_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_body_fg" type="color" label="TPL_CP_BODY_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_heading" type="color" label="TPL_CP_HEADING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_link" type="color" label="TPL_CP_LINK" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_link_hover" type="color" label="TPL_CP_LINK_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_header_bg" type="color" label="TPL_CP_HEADER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_header_fg" type="color" label="TPL_CP_HEADER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_bg" type="color" label="TPL_CP_FOOTER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_fg" type="color" label="TPL_CP_FOOTER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+      </fieldset>
+      <fieldset name="typography" label="TPL_CP_TYPOGRAPHY">
+        <field name="cp_body_size" type="number" label="TPL_CP_BODY_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_body_weight" type="number" label="TPL_CP_BODY_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_body_line" type="number" label="TPL_CP_BODY_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h1_size" type="number" label="TPL_CP_H1_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h1_weight" type="number" label="TPL_CP_H1_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h1_line" type="number" label="TPL_CP_H1_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h2_size" type="number" label="TPL_CP_H2_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h2_weight" type="number" label="TPL_CP_H2_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h2_line" type="number" label="TPL_CP_H2_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h3_size" type="number" label="TPL_CP_H3_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h3_weight" type="number" label="TPL_CP_H3_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h3_line" type="number" label="TPL_CP_H3_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h4_size" type="number" label="TPL_CP_H4_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h4_weight" type="number" label="TPL_CP_H4_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h4_line" type="number" label="TPL_CP_H4_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h5_size" type="number" label="TPL_CP_H5_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h5_weight" type="number" label="TPL_CP_H5_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h5_line" type="number" label="TPL_CP_H5_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+        <field name="cp_h6_size" type="number" label="TPL_CP_H6_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="100" step="1" />
+        <field name="cp_h6_weight" type="number" label="TPL_CP_H6_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_h6_line" type="number" label="TPL_CP_H6_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0.8" max="3" step="0.1" />
+      </fieldset>
+      <fieldset name="layout" label="TPL_CP_LAYOUT">
+        <field name="cp_width" type="number" label="TPL_CP_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="2400" step="1" />
+        <field name="cp_gap" type="number" label="TPL_CP_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_main_pad" type="number" label="TPL_CP_MAIN_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_header_pad" type="number" label="TPL_CP_HEADER_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_footer_pad" type="number" label="TPL_CP_FOOTER_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+      </fieldset>
+      <fieldset name="buttons" label="TPL_CP_BUTTONS">
+        <field name="cp_btn_bg" type="color" label="TPL_CP_BTN_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_btn_fg" type="color" label="TPL_CP_BTN_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_btn_border" type="color" label="TPL_CP_BTN_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_btn_hover" type="color" label="TPL_CP_BTN_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_btn_hover_fg" type="color" label="TPL_CP_BTN_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_btn_radius" type="number" label="TPL_CP_BTN_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_btn_padx" type="number" label="TPL_CP_BTN_PADX" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_btn_pady" type="number" label="TPL_CP_BTN_PADY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_btn_size" type="number" label="TPL_CP_BTN_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_btn_border_width" type="number" label="TPL_CP_BTN_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+      </fieldset>
+      <fieldset name="modules" label="TPL_CP_MODULES">
+        <field name="cp_card_bg" type="color" label="TPL_CP_CARD_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_card_fg" type="color" label="TPL_CP_CARD_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_card_border" type="color" label="TPL_CP_CARD_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_card_radius" type="number" label="TPL_CP_CARD_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_card_border_width" type="number" label="TPL_CP_CARD_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_module_title_bg" type="color" label="TPL_CP_MODULE_TITLE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_module_title_fg" type="color" label="TPL_CP_MODULE_TITLE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_card_padding" type="number" label="TPL_CP_CARD_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_card_margin" type="number" label="TPL_CP_CARD_MARGIN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+      </fieldset>
+      <fieldset name="responsive" label="TPL_CP_RESPONSIVE">
+        <field name="cp_tablet_body" type="number" label="TPL_CP_TABLET_BODY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_tablet_h1" type="number" label="TPL_CP_TABLET_H1" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_tablet_gap" type="number" label="TPL_CP_TABLET_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_tablet_pad" type="number" label="TPL_CP_TABLET_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_mobile_body" type="number" label="TPL_CP_MOBILE_BODY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_mobile_h1" type="number" label="TPL_CP_MOBILE_H1" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_mobile_gap" type="number" label="TPL_CP_MOBILE_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_mobile_pad" type="number" label="TPL_CP_MOBILE_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+      </fieldset>
+      <fieldset name="header_design" label="TPL_CP_HEADER_DESIGN">
+        <field name="cp_header_max_width" type="number" label="TPL_CP_HEADER_MAX_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="320" max="3200" step="1" />
+        <field name="cp_header_min_height" type="number" label="TPL_CP_HEADER_MIN_HEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="400" step="1" />
+        <field name="cp_header_inner_x" type="number" label="TPL_CP_HEADER_INNER_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="150" step="1" />
+        <field name="cp_header_border_width" type="number" label="TPL_CP_HEADER_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="20" step="1" />
+        <field name="cp_header_border_style" type="list" label="TPL_CP_HEADER_BORDER_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_HEADER_BORDER_STYLE_NONE</option>
+          <option value="solid">TPL_CP_HEADER_BORDER_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_HEADER_BORDER_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_HEADER_BORDER_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_header_border_color" type="color" label="TPL_CP_HEADER_BORDER_COLOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_header_shadow" type="list" label="TPL_CP_HEADER_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_HEADER_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_HEADER_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_HEADER_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_HEADER_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_brand_align" type="list" label="TPL_CP_BRAND_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_BRAND_ALIGN_START</option>
+          <option value="center">TPL_CP_BRAND_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_BRAND_ALIGN_END</option>
+        </field>
+        <field name="cp_brand_text_align" type="list" label="TPL_CP_BRAND_TEXT_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_BRAND_TEXT_ALIGN_START</option>
+          <option value="center">TPL_CP_BRAND_TEXT_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_BRAND_TEXT_ALIGN_END</option>
+        </field>
+        <field name="cp_brand_pad_x" type="number" label="TPL_CP_BRAND_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_brand_pad_y" type="number" label="TPL_CP_BRAND_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_logo_width" type="number" label="TPL_CP_LOGO_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="16" max="800" step="1" />
+        <field name="cp_logo_max_height" type="number" label="TPL_CP_LOGO_MAX_HEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="16" max="400" step="1" />
+        <field name="cp_brand_title_color" type="color" label="TPL_CP_BRAND_TITLE_COLOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_brand_title_size" type="number" label="TPL_CP_BRAND_TITLE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="10" max="100" step="1" />
+        <field name="cp_brand_title_weight" type="number" label="TPL_CP_BRAND_TITLE_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_brand_tagline_color" type="color" label="TPL_CP_BRAND_TAGLINE_COLOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_brand_tagline_size" type="number" label="TPL_CP_BRAND_TAGLINE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="60" step="1" />
+        <field name="cp_brand_tagline_gap" type="number" label="TPL_CP_BRAND_TAGLINE_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_desktop_header_layout" type="list" label="TPL_CP_DESKTOP_HEADER_LAYOUT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="stacked">TPL_CP_DESKTOP_HEADER_LAYOUT_STACKED</option>
+          <option value="inline">TPL_CP_DESKTOP_HEADER_LAYOUT_INLINE</option>
+        </field>
+      </fieldset>
+      <fieldset name="header_bars" label="TPL_CP_HEADER_BARS">
+        <field name="cp_topbar_bg" type="color" label="TPL_CP_TOPBAR_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_topbar_fg" type="color" label="TPL_CP_TOPBAR_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_topbar_link" type="color" label="TPL_CP_TOPBAR_LINK" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_topbar_hover" type="color" label="TPL_CP_TOPBAR_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_topbar_size" type="number" label="TPL_CP_TOPBAR_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_topbar_pad" type="number" label="TPL_CP_TOPBAR_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_topbar_align" type="list" label="TPL_CP_TOPBAR_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_TOPBAR_ALIGN_START</option>
+          <option value="center">TPL_CP_TOPBAR_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_TOPBAR_ALIGN_END</option>
+        </field>
+        <field name="cp_belowtop_bg" type="color" label="TPL_CP_BELOWTOP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_belowtop_fg" type="color" label="TPL_CP_BELOWTOP_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_belowtop_link" type="color" label="TPL_CP_BELOWTOP_LINK" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_belowtop_hover" type="color" label="TPL_CP_BELOWTOP_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_belowtop_size" type="number" label="TPL_CP_BELOWTOP_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_belowtop_pad" type="number" label="TPL_CP_BELOWTOP_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_belowtop_align" type="list" label="TPL_CP_BELOWTOP_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_BELOWTOP_ALIGN_START</option>
+          <option value="center">TPL_CP_BELOWTOP_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_BELOWTOP_ALIGN_END</option>
+        </field>
+      </fieldset>
+      <fieldset name="navigation" label="TPL_CP_NAVIGATION">
+        <field name="cp_nav_bg" type="color" label="TPL_CP_NAV_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_desktop_nav_align" type="list" label="TPL_CP_DESKTOP_NAV_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_DESKTOP_NAV_ALIGN_START</option>
+          <option value="center">TPL_CP_DESKTOP_NAV_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_DESKTOP_NAV_ALIGN_END</option>
+        </field>
+        <field name="cp_nav_padding_x" type="number" label="TPL_CP_NAV_PADDING_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_nav_padding_y" type="number" label="TPL_CP_NAV_PADDING_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_desktop_nav_gap" type="number" label="TPL_CP_DESKTOP_NAV_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_nav_item_size" type="number" label="TPL_CP_NAV_ITEM_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="48" step="1" />
+        <field name="cp_nav_item_weight" type="number" label="TPL_CP_NAV_ITEM_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_nav_item_case" type="list" label="TPL_CP_NAV_ITEM_CASE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_NAV_ITEM_CASE_NONE</option>
+          <option value="upper">TPL_CP_NAV_ITEM_CASE_UPPER</option>
+          <option value="lower">TPL_CP_NAV_ITEM_CASE_LOWER</option>
+          <option value="capitalize">TPL_CP_NAV_ITEM_CASE_CAPITALIZE</option>
+        </field>
+        <field name="cp_nav_item_px" type="number" label="TPL_CP_NAV_ITEM_PX" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_nav_item_py" type="number" label="TPL_CP_NAV_ITEM_PY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_nav_item_radius" type="number" label="TPL_CP_NAV_ITEM_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_nav_item_fg" type="color" label="TPL_CP_NAV_ITEM_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_item_bg" type="color" label="TPL_CP_NAV_ITEM_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_hover_fg" type="color" label="TPL_CP_NAV_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_hover_bg" type="color" label="TPL_CP_NAV_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_active_fg" type="color" label="TPL_CP_NAV_ACTIVE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_active_bg" type="color" label="TPL_CP_NAV_ACTIVE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_nav_underline" type="list" label="TPL_CP_NAV_UNDERLINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_NAV_UNDERLINE_NONE</option>
+          <option value="show">TPL_CP_NAV_UNDERLINE_SHOW</option>
+        </field>
+      </fieldset>
+      <fieldset name="dropdown_design" label="TPL_CP_DROPDOWN_DESIGN">
+        <field name="cp_drop_bg" type="color" label="TPL_CP_DROP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_border_color" type="color" label="TPL_CP_DROP_BORDER_COLOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_border_style" type="list" label="TPL_CP_DROP_BORDER_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_DROP_BORDER_STYLE_NONE</option>
+          <option value="solid">TPL_CP_DROP_BORDER_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_DROP_BORDER_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_DROP_BORDER_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_drop_border_width" type="number" label="TPL_CP_DROP_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="12" step="1" />
+        <field name="cp_drop_radius" type="number" label="TPL_CP_DROP_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_drop_shadow" type="list" label="TPL_CP_DROP_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_DROP_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_DROP_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_DROP_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_DROP_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_drop_width" type="number" label="TPL_CP_DESKTOP_DROP_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="600" step="1" />
+        <field name="cp_drop_padding" type="number" label="TPL_CP_DROP_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_drop_fg" type="color" label="TPL_CP_DROP_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_size" type="number" label="TPL_CP_DROP_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_drop_weight" type="number" label="TPL_CP_DROP_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_drop_item_px" type="number" label="TPL_CP_DROP_ITEM_PX" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_drop_item_py" type="number" label="TPL_CP_DROP_ITEM_PY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_drop_hover_fg" type="color" label="TPL_CP_DROP_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_hover_bg" type="color" label="TPL_CP_DROP_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_active_fg" type="color" label="TPL_CP_DROP_ACTIVE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_drop_active_bg" type="color" label="TPL_CP_DROP_ACTIVE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+      </fieldset>
+      <fieldset name="mobile_navigation" label="TPL_CP_MOBILE_NAVIGATION">
+        <field name="cp_tablet_logo_width" type="number" label="TPL_CP_TABLET_LOGO_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="16" max="600" step="1" />
+        <field name="cp_tablet_header_pad" type="number" label="TPL_CP_TABLET_HEADER_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_tablet_brand_align" type="list" label="TPL_CP_TABLET_BRAND_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_TABLET_BRAND_ALIGN_START</option>
+          <option value="center">TPL_CP_TABLET_BRAND_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_TABLET_BRAND_ALIGN_END</option>
+        </field>
+        <field name="cp_tablet_nav_size" type="number" label="TPL_CP_TABLET_NAV_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_mobile_logo_width" type="number" label="TPL_CP_MOBILE_LOGO_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="16" max="600" step="1" />
+        <field name="cp_mobile_header_pad" type="number" label="TPL_CP_MOBILE_HEADER_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_mobile_brand_align" type="list" label="TPL_CP_MOBILE_BRAND_ALIGN" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_MOBILE_BRAND_ALIGN_START</option>
+          <option value="center">TPL_CP_MOBILE_BRAND_ALIGN_CENTER</option>
+          <option value="end">TPL_CP_MOBILE_BRAND_ALIGN_END</option>
+        </field>
+        <field name="cp_mobile_nav_size" type="number" label="TPL_CP_MOBILE_NAV_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_mobile_nav_bg" type="color" label="TPL_CP_MOBILE_NAV_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_nav_fg" type="color" label="TPL_CP_MOBILE_NAV_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_nav_gap" type="number" label="TPL_CP_MOBILE_NAV_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_mobile_nav_padding" type="number" label="TPL_CP_MOBILE_NAV_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_mobile_toggle_fg" type="color" label="TPL_CP_MOBILE_TOGGLE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_toggle_bg" type="color" label="TPL_CP_MOBILE_TOGGLE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_toggle_border" type="color" label="TPL_CP_MOBILE_TOGGLE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_toggle_radius" type="number" label="TPL_CP_MOBILE_TOGGLE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_mobile_toggle_size" type="number" label="TPL_CP_MOBILE_TOGGLE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="12" max="48" step="1" />
+        <field name="cp_mobile_toggle_padding" type="number" label="TPL_CP_MOBILE_TOGGLE_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_mobile_drop_bg" type="color" label="TPL_CP_MOBILE_DROP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_mobile_drop_indent" type="number" label="TPL_CP_MOBILE_DROP_INDENT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+      </fieldset>
+      <fieldset name="page_layout" label="TPL_CP_PAGE_LAYOUT">
+        <field name="cp_desktop_page_grid" type="list" label="TPL_CP_DESKTOP_PAGE_GRID" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="custom">TPL_CP_DESKTOP_PAGE_GRID_CUSTOM</option>
+          <option value="stack">TPL_CP_DESKTOP_PAGE_GRID_STACK</option>
+        </field>
+        <field name="cp_desktop_layout_left" type="number" label="TPL_CP_DESKTOP_LAYOUT_LEFT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="15" max="35" step="1" showon="cp_desktop_page_grid:custom" />
+        <field name="cp_desktop_layout_right" type="number" label="TPL_CP_DESKTOP_LAYOUT_RIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="15" max="35" step="1" showon="cp_desktop_page_grid:custom" />
+        <field name="cp_tablet_page_grid" type="list" label="TPL_CP_TABLET_PAGE_GRID" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="stack">TPL_CP_TABLET_PAGE_GRID_STACK</option>
+        </field>
+        <field name="cp_mobile_page_grid" type="list" label="TPL_CP_MOBILE_PAGE_GRID" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="stack">TPL_CP_MOBILE_PAGE_GRID_STACK</option>
+        </field>
+        <field name="cp_layout_inner_x" type="number" label="TPL_CP_LAYOUT_INNER_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_layout_inner_top" type="number" label="TPL_CP_LAYOUT_INNER_TOP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="150" step="1" />
+        <field name="cp_layout_inner_bottom" type="number" label="TPL_CP_LAYOUT_INNER_BOTTOM" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="150" step="1" />
+        <field name="cp_layout_gap_x" type="number" label="TPL_CP_LAYOUT_GAP_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_layout_gap_y" type="number" label="TPL_CP_LAYOUT_GAP_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_component_bg" type="color" label="TPL_CP_COMPONENT_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_component_fg" type="color" label="TPL_CP_COMPONENT_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_component_radius" type="number" label="TPL_CP_COMPONENT_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_component_border" type="color" label="TPL_CP_COMPONENT_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_component_border_width" type="number" label="TPL_CP_COMPONENT_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="12" step="1" />
+        <field name="cp_component_border_style" type="list" label="TPL_CP_COMPONENT_BORDER_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_COMPONENT_BORDER_STYLE_NONE</option>
+          <option value="solid">TPL_CP_COMPONENT_BORDER_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_COMPONENT_BORDER_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_COMPONENT_BORDER_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_component_shadow" type="list" label="TPL_CP_COMPONENT_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_COMPONENT_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_COMPONENT_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_COMPONENT_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_COMPONENT_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_tablet_layout_inner_x" type="number" label="TPL_CP_TABLET_LAYOUT_INNER_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_tablet_layout_gap_y" type="number" label="TPL_CP_TABLET_LAYOUT_GAP_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_mobile_layout_inner_x" type="number" label="TPL_CP_MOBILE_LAYOUT_INNER_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_mobile_layout_gap_y" type="number" label="TPL_CP_MOBILE_LAYOUT_GAP_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+      </fieldset>
+      <fieldset name="leftside_design" label="TPL_CP_LEFTSIDE_DESIGN">
+        <field name="cp_leftside_bg" type="color" label="TPL_CP_LEFTSIDE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_fg" type="color" label="TPL_CP_LEFTSIDE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_padding" type="number" label="TPL_CP_LEFTSIDE_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_leftside_radius" type="number" label="TPL_CP_LEFTSIDE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_leftside_shadow" type="list" label="TPL_CP_LEFTSIDE_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_LEFTSIDE_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_LEFTSIDE_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_LEFTSIDE_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_LEFTSIDE_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_leftside_border" type="color" label="TPL_CP_LEFTSIDE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_border_width" type="number" label="TPL_CP_LEFTSIDE_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="12" step="1" />
+        <field name="cp_leftside_border_style" type="list" label="TPL_CP_LEFTSIDE_BORDER_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_LEFTSIDE_BORDER_STYLE_NONE</option>
+          <option value="solid">TPL_CP_LEFTSIDE_BORDER_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_LEFTSIDE_BORDER_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_LEFTSIDE_BORDER_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_leftside_card_bg" type="color" label="TPL_CP_LEFTSIDE_CARD_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_card_fg" type="color" label="TPL_CP_LEFTSIDE_CARD_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_card_title" type="color" label="TPL_CP_LEFTSIDE_CARD_TITLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_card_title_bg" type="color" label="TPL_CP_LEFTSIDE_CARD_TITLE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_leftside_card_title_size" type="number" label="TPL_CP_LEFTSIDE_CARD_TITLE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="48" step="1" />
+        <field name="cp_leftside_card_gap" type="number" label="TPL_CP_LEFTSIDE_CARD_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_desktop_leftside_sticky" type="list" label="TPL_CP_DESKTOP_LEFTSIDE_STICKY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="sticky">TPL_CP_DESKTOP_LEFTSIDE_STICKY_STICKY</option>
+          <option value="normal">TPL_CP_DESKTOP_LEFTSIDE_STICKY_NORMAL</option>
+        </field>
+        <field name="cp_desktop_leftside_top" type="number" label="TPL_CP_DESKTOP_LEFTSIDE_TOP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="350" step="1" showon="cp_desktop_leftside_sticky:sticky" />
+      </fieldset>
+      <fieldset name="rightside_design" label="TPL_CP_RIGHTSIDE_DESIGN">
+        <field name="cp_rightside_bg" type="color" label="TPL_CP_RIGHTSIDE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_fg" type="color" label="TPL_CP_RIGHTSIDE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_padding" type="number" label="TPL_CP_RIGHTSIDE_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_rightside_radius" type="number" label="TPL_CP_RIGHTSIDE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_rightside_shadow" type="list" label="TPL_CP_RIGHTSIDE_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_RIGHTSIDE_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_RIGHTSIDE_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_RIGHTSIDE_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_RIGHTSIDE_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_rightside_border" type="color" label="TPL_CP_RIGHTSIDE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_border_width" type="number" label="TPL_CP_RIGHTSIDE_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="12" step="1" />
+        <field name="cp_rightside_border_style" type="list" label="TPL_CP_RIGHTSIDE_BORDER_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_RIGHTSIDE_BORDER_STYLE_NONE</option>
+          <option value="solid">TPL_CP_RIGHTSIDE_BORDER_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_RIGHTSIDE_BORDER_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_RIGHTSIDE_BORDER_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_rightside_card_bg" type="color" label="TPL_CP_RIGHTSIDE_CARD_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_card_fg" type="color" label="TPL_CP_RIGHTSIDE_CARD_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_card_title" type="color" label="TPL_CP_RIGHTSIDE_CARD_TITLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_card_title_bg" type="color" label="TPL_CP_RIGHTSIDE_CARD_TITLE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_rightside_card_title_size" type="number" label="TPL_CP_RIGHTSIDE_CARD_TITLE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="48" step="1" />
+        <field name="cp_rightside_card_gap" type="number" label="TPL_CP_RIGHTSIDE_CARD_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_desktop_rightside_sticky" type="list" label="TPL_CP_DESKTOP_RIGHTSIDE_STICKY" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="sticky">TPL_CP_DESKTOP_RIGHTSIDE_STICKY_STICKY</option>
+          <option value="normal">TPL_CP_DESKTOP_RIGHTSIDE_STICKY_NORMAL</option>
+        </field>
+        <field name="cp_desktop_rightside_top" type="number" label="TPL_CP_DESKTOP_RIGHTSIDE_TOP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="350" step="1" showon="cp_desktop_rightside_sticky:sticky" />
+      </fieldset>
+      <fieldset name="upper_modules" label="TPL_CP_UPPER_MODULES">
+        <field name="cp_banner_bg" type="color" label="TPL_CP_BANNER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_banner_fg" type="color" label="TPL_CP_BANNER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_banner_pad" type="number" label="TPL_CP_BANNER_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_banner_gap" type="number" label="TPL_CP_BANNER_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_banner_radius" type="number" label="TPL_CP_BANNER_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_banner_shadow" type="list" label="TPL_CP_BANNER_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_BANNER_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_BANNER_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_BANNER_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_BANNER_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_banner_cols" type="list" label="TPL_CP_DESKTOP_BANNER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_BANNER_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_BANNER_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_BANNER_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_BANNER_COLS_4</option>
+        </field>
+        <field name="cp_tablet_banner_cols" type="list" label="TPL_CP_TABLET_BANNER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_BANNER_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_BANNER_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_BANNER_COLS_3</option>
+        </field>
+        <field name="cp_mobile_banner_cols" type="list" label="TPL_CP_MOBILE_BANNER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_BANNER_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_BANNER_COLS_2</option>
+        </field>
+        <field name="cp_top_a_bg" type="color" label="TPL_CP_TOP_A_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_top_a_fg" type="color" label="TPL_CP_TOP_A_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_top_a_pad" type="number" label="TPL_CP_TOP_A_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_top_a_gap" type="number" label="TPL_CP_TOP_A_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_top_a_radius" type="number" label="TPL_CP_TOP_A_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_top_a_shadow" type="list" label="TPL_CP_TOP_A_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_TOP_A_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_TOP_A_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_TOP_A_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_TOP_A_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_top_a_cols" type="list" label="TPL_CP_DESKTOP_TOP_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_TOP_A_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_TOP_A_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_TOP_A_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_TOP_A_COLS_4</option>
+        </field>
+        <field name="cp_tablet_top_a_cols" type="list" label="TPL_CP_TABLET_TOP_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_TOP_A_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_TOP_A_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_TOP_A_COLS_3</option>
+        </field>
+        <field name="cp_mobile_top_a_cols" type="list" label="TPL_CP_MOBILE_TOP_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_TOP_A_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_TOP_A_COLS_2</option>
+        </field>
+        <field name="cp_top_b_bg" type="color" label="TPL_CP_TOP_B_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_top_b_fg" type="color" label="TPL_CP_TOP_B_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_top_b_pad" type="number" label="TPL_CP_TOP_B_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_top_b_gap" type="number" label="TPL_CP_TOP_B_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_top_b_radius" type="number" label="TPL_CP_TOP_B_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_top_b_shadow" type="list" label="TPL_CP_TOP_B_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_TOP_B_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_TOP_B_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_TOP_B_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_TOP_B_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_top_b_cols" type="list" label="TPL_CP_DESKTOP_TOP_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_TOP_B_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_TOP_B_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_TOP_B_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_TOP_B_COLS_4</option>
+        </field>
+        <field name="cp_tablet_top_b_cols" type="list" label="TPL_CP_TABLET_TOP_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_TOP_B_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_TOP_B_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_TOP_B_COLS_3</option>
+        </field>
+        <field name="cp_mobile_top_b_cols" type="list" label="TPL_CP_MOBILE_TOP_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_TOP_B_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_TOP_B_COLS_2</option>
+        </field>
+      </fieldset>
+      <fieldset name="main_modules" label="TPL_CP_MAIN_MODULES">
+        <field name="cp_main_top_bg" type="color" label="TPL_CP_MAIN_TOP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_main_top_fg" type="color" label="TPL_CP_MAIN_TOP_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_main_top_pad" type="number" label="TPL_CP_MAIN_TOP_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_main_top_gap" type="number" label="TPL_CP_MAIN_TOP_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_main_top_radius" type="number" label="TPL_CP_MAIN_TOP_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_main_top_shadow" type="list" label="TPL_CP_MAIN_TOP_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_MAIN_TOP_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_MAIN_TOP_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_MAIN_TOP_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_MAIN_TOP_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_main_top_cols" type="list" label="TPL_CP_DESKTOP_MAIN_TOP_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_MAIN_TOP_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_MAIN_TOP_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_MAIN_TOP_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_MAIN_TOP_COLS_4</option>
+        </field>
+        <field name="cp_tablet_main_top_cols" type="list" label="TPL_CP_TABLET_MAIN_TOP_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_MAIN_TOP_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_MAIN_TOP_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_MAIN_TOP_COLS_3</option>
+        </field>
+        <field name="cp_mobile_main_top_cols" type="list" label="TPL_CP_MOBILE_MAIN_TOP_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_MAIN_TOP_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_MAIN_TOP_COLS_2</option>
+        </field>
+        <field name="cp_main_bottom_bg" type="color" label="TPL_CP_MAIN_BOTTOM_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_main_bottom_fg" type="color" label="TPL_CP_MAIN_BOTTOM_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_main_bottom_pad" type="number" label="TPL_CP_MAIN_BOTTOM_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_main_bottom_gap" type="number" label="TPL_CP_MAIN_BOTTOM_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_main_bottom_radius" type="number" label="TPL_CP_MAIN_BOTTOM_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_main_bottom_shadow" type="list" label="TPL_CP_MAIN_BOTTOM_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_MAIN_BOTTOM_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_MAIN_BOTTOM_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_MAIN_BOTTOM_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_MAIN_BOTTOM_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_main_bottom_cols" type="list" label="TPL_CP_DESKTOP_MAIN_BOTTOM_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_MAIN_BOTTOM_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_MAIN_BOTTOM_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_MAIN_BOTTOM_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_MAIN_BOTTOM_COLS_4</option>
+        </field>
+        <field name="cp_tablet_main_bottom_cols" type="list" label="TPL_CP_TABLET_MAIN_BOTTOM_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_MAIN_BOTTOM_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_MAIN_BOTTOM_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_MAIN_BOTTOM_COLS_3</option>
+        </field>
+        <field name="cp_mobile_main_bottom_cols" type="list" label="TPL_CP_MOBILE_MAIN_BOTTOM_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_MAIN_BOTTOM_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_MAIN_BOTTOM_COLS_2</option>
+        </field>
+        <field name="cp_crumb_bg" type="color" label="TPL_CP_CRUMB_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_crumb_fg" type="color" label="TPL_CP_CRUMB_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_crumb_link" type="color" label="TPL_CP_CRUMB_LINK" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_crumb_size" type="number" label="TPL_CP_CRUMB_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="32" step="1" />
+        <field name="cp_crumb_pad" type="number" label="TPL_CP_CRUMB_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_crumb_radius" type="number" label="TPL_CP_CRUMB_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="lower_modules" label="TPL_CP_LOWER_MODULES">
+        <field name="cp_bottom_a_bg" type="color" label="TPL_CP_BOTTOM_A_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_bottom_a_fg" type="color" label="TPL_CP_BOTTOM_A_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_bottom_a_pad" type="number" label="TPL_CP_BOTTOM_A_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_bottom_a_gap" type="number" label="TPL_CP_BOTTOM_A_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_bottom_a_radius" type="number" label="TPL_CP_BOTTOM_A_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_bottom_a_shadow" type="list" label="TPL_CP_BOTTOM_A_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_BOTTOM_A_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_BOTTOM_A_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_BOTTOM_A_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_BOTTOM_A_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_bottom_a_cols" type="list" label="TPL_CP_DESKTOP_BOTTOM_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_BOTTOM_A_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_BOTTOM_A_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_BOTTOM_A_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_BOTTOM_A_COLS_4</option>
+        </field>
+        <field name="cp_tablet_bottom_a_cols" type="list" label="TPL_CP_TABLET_BOTTOM_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_BOTTOM_A_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_BOTTOM_A_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_BOTTOM_A_COLS_3</option>
+        </field>
+        <field name="cp_mobile_bottom_a_cols" type="list" label="TPL_CP_MOBILE_BOTTOM_A_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_BOTTOM_A_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_BOTTOM_A_COLS_2</option>
+        </field>
+        <field name="cp_bottom_b_bg" type="color" label="TPL_CP_BOTTOM_B_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_bottom_b_fg" type="color" label="TPL_CP_BOTTOM_B_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_bottom_b_pad" type="number" label="TPL_CP_BOTTOM_B_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_bottom_b_gap" type="number" label="TPL_CP_BOTTOM_B_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_bottom_b_radius" type="number" label="TPL_CP_BOTTOM_B_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_bottom_b_shadow" type="list" label="TPL_CP_BOTTOM_B_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_BOTTOM_B_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_BOTTOM_B_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_BOTTOM_B_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_BOTTOM_B_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_bottom_b_cols" type="list" label="TPL_CP_DESKTOP_BOTTOM_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_BOTTOM_B_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_BOTTOM_B_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_BOTTOM_B_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_BOTTOM_B_COLS_4</option>
+        </field>
+        <field name="cp_tablet_bottom_b_cols" type="list" label="TPL_CP_TABLET_BOTTOM_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_BOTTOM_B_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_BOTTOM_B_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_BOTTOM_B_COLS_3</option>
+        </field>
+        <field name="cp_mobile_bottom_b_cols" type="list" label="TPL_CP_MOBILE_BOTTOM_B_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_BOTTOM_B_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_BOTTOM_B_COLS_2</option>
+        </field>
+      </fieldset>
+      <fieldset name="footer_design" label="TPL_CP_FOOTER_DESIGN">
+        <field name="cp_footer_max_width" type="number" label="TPL_CP_FOOTER_MAX_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="320" max="3200" step="1" />
+        <field name="cp_footer_min_height" type="number" label="TPL_CP_FOOTER_MIN_HEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="500" step="1" />
+        <field name="cp_footer_padding_x" type="number" label="TPL_CP_FOOTER_PADDING_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="150" step="1" />
+        <field name="cp_footer_margin_top" type="number" label="TPL_CP_FOOTER_MARGIN_TOP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="150" step="1" />
+        <field name="cp_footer_column_gap" type="number" label="TPL_CP_FOOTER_COLUMN_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="100" step="1" />
+        <field name="cp_footer_link_fg" type="color" label="TPL_CP_FOOTER_LINK_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_link_hover" type="color" label="TPL_CP_FOOTER_LINK_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_heading_fg" type="color" label="TPL_CP_FOOTER_HEADING_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_type_size" type="number" label="TPL_CP_FOOTER_TYPE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_footer_heading_size" type="number" label="TPL_CP_FOOTER_HEADING_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="60" step="1" />
+        <field name="cp_footer_heading_weight" type="number" label="TPL_CP_FOOTER_HEADING_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="100" max="900" step="100" />
+        <field name="cp_footer_alignment" type="list" label="TPL_CP_FOOTER_ALIGNMENT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_FOOTER_ALIGNMENT_START</option>
+          <option value="center">TPL_CP_FOOTER_ALIGNMENT_CENTER</option>
+          <option value="end">TPL_CP_FOOTER_ALIGNMENT_END</option>
+        </field>
+        <field name="cp_footer_border_top" type="color" label="TPL_CP_FOOTER_BORDER_TOP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_footer_border_top_width" type="number" label="TPL_CP_FOOTER_BORDER_TOP_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="20" step="1" />
+        <field name="cp_footer_border_top_style" type="list" label="TPL_CP_FOOTER_BORDER_TOP_STYLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_FOOTER_BORDER_TOP_STYLE_NONE</option>
+          <option value="solid">TPL_CP_FOOTER_BORDER_TOP_STYLE_SOLID</option>
+          <option value="dashed">TPL_CP_FOOTER_BORDER_TOP_STYLE_DASHED</option>
+          <option value="dotted">TPL_CP_FOOTER_BORDER_TOP_STYLE_DOTTED</option>
+        </field>
+        <field name="cp_footer_shadow" type="list" label="TPL_CP_FOOTER_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_FOOTER_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_FOOTER_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_FOOTER_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_FOOTER_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_desktop_footer_cols" type="list" label="TPL_CP_DESKTOP_FOOTER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_FOOTER_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_FOOTER_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_FOOTER_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_FOOTER_COLS_4</option>
+        </field>
+        <field name="cp_tablet_footer_cols" type="list" label="TPL_CP_TABLET_FOOTER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_FOOTER_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_FOOTER_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_FOOTER_COLS_3</option>
+        </field>
+        <field name="cp_mobile_footer_cols" type="list" label="TPL_CP_MOBILE_FOOTER_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_FOOTER_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_FOOTER_COLS_2</option>
+        </field>
+        <field name="cp_footer_menu_layout" type="list" label="TPL_CP_FOOTER_MENU_LAYOUT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="vertical">TPL_CP_FOOTER_MENU_LAYOUT_VERTICAL</option>
+          <option value="horizontal">TPL_CP_FOOTER_MENU_LAYOUT_HORIZONTAL</option>
+        </field>
+        <field name="cp_footer_menu_gap" type="number" label="TPL_CP_FOOTER_MENU_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_footer_menu_size" type="number" label="TPL_CP_FOOTER_MENU_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="8" max="40" step="1" />
+        <field name="cp_footer_menu_active" type="color" label="TPL_CP_FOOTER_MENU_ACTIVE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_backtop_bg" type="color" label="TPL_CP_BACKTOP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_backtop_fg" type="color" label="TPL_CP_BACKTOP_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_backtop_hover" type="color" label="TPL_CP_BACKTOP_HOVER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_backtop_radius" type="number" label="TPL_CP_BACKTOP_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="50" step="1" />
+        <field name="cp_backtop_padding" type="number" label="TPL_CP_BACKTOP_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="override_library" label="TPL_CP_OVERRIDE_LIBRARY">
+        <field name="cp_ov_article" type="list" label="TPL_CP_OV_ARTICLE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="editorial">TPL_CP_OV_ARTICLE_EDITORIAL</option>
+          <option value="panel">TPL_CP_OV_ARTICLE_PANEL</option>
+        </field>
+        <field name="cp_ov_blog" type="list" label="TPL_CP_OV_BLOG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="cards">TPL_CP_OV_BLOG_CARDS</option>
+          <option value="rows">TPL_CP_OV_BLOG_ROWS</option>
+          <option value="compact">TPL_CP_OV_BLOG_COMPACT</option>
+        </field>
+        <field name="cp_ov_list" type="list" label="TPL_CP_OV_LIST" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="striped">TPL_CP_OV_LIST_STRIPED</option>
+          <option value="compact">TPL_CP_OV_LIST_COMPACT</option>
+        </field>
+        <field name="cp_ov_contact" type="list" label="TPL_CP_OV_CONTACT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="panel">TPL_CP_OV_CONTACT_PANEL</option>
+          <option value="split">TPL_CP_OV_CONTACT_SPLIT</option>
+        </field>
+        <field name="cp_ov_featured" type="list" label="TPL_CP_OV_FEATURED" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="cards">TPL_CP_OV_FEATURED_CARDS</option>
+          <option value="rows">TPL_CP_OV_FEATURED_ROWS</option>
+        </field>
+      </fieldset>
+      <fieldset name="override_design" label="TPL_CP_OVERRIDE_DESIGN">
+        <field name="cp_ov_bg" type="color" label="TPL_CP_OV_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_ov_border" type="color" label="TPL_CP_OV_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_ov_accent" type="color" label="TPL_CP_OV_ACCENT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_ov_radius" type="number" label="TPL_CP_OV_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="60" step="1" />
+        <field name="cp_ov_padding" type="number" label="TPL_CP_OV_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_ov_gap" type="number" label="TPL_CP_OV_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="80" step="1" />
+        <field name="cp_ov_reading" type="number" label="TPL_CP_OV_READING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="320" max="1600" step="1" />
+        <field name="cp_ov_reading_line" type="number" label="TPL_CP_OV_READING_LINE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="1" max="3" step="0.1" />
+        <field name="cp_ov_shadow" type="list" label="TPL_CP_OV_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_OV_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_OV_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_OV_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_OV_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_ov_image_ratio" type="list" label="TPL_CP_OV_IMAGE_RATIO" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="wide">TPL_CP_OV_IMAGE_RATIO_WIDE</option>
+          <option value="standard">TPL_CP_OV_IMAGE_RATIO_STANDARD</option>
+          <option value="square">TPL_CP_OV_IMAGE_RATIO_SQUARE</option>
+          <option value="original">TPL_CP_OV_IMAGE_RATIO_ORIGINAL</option>
+        </field>
+        <field name="cp_desktop_ov_cols" type="list" label="TPL_CP_DESKTOP_OV_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_DESKTOP_OV_COLS_1</option>
+          <option value="2">TPL_CP_DESKTOP_OV_COLS_2</option>
+          <option value="3">TPL_CP_DESKTOP_OV_COLS_3</option>
+          <option value="4">TPL_CP_DESKTOP_OV_COLS_4</option>
+        </field>
+        <field name="cp_tablet_ov_cols" type="list" label="TPL_CP_TABLET_OV_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_TABLET_OV_COLS_1</option>
+          <option value="2">TPL_CP_TABLET_OV_COLS_2</option>
+          <option value="3">TPL_CP_TABLET_OV_COLS_3</option>
+        </field>
+        <field name="cp_mobile_ov_cols" type="list" label="TPL_CP_MOBILE_OV_COLS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="1">TPL_CP_MOBILE_OV_COLS_1</option>
+          <option value="2">TPL_CP_MOBILE_OV_COLS_2</option>
+        </field>
+      </fieldset>
+      <fieldset name="tag_design" label="TPL_CP_TAG_DESIGN">
+        <field name="cp_tag_bg" type="color" label="TPL_CP_TAG_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_tag_fg" type="color" label="TPL_CP_TAG_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_tag_hover_bg" type="color" label="TPL_CP_TAG_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_tag_hover_fg" type="color" label="TPL_CP_TAG_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />
+        <field name="cp_tag_radius" type="number" label="TPL_CP_TAG_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="form_design" label="TPL_CP_FORM_DESIGN">
+        <field name="cp_form_bg" label="TPL_CP_FORM_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_fg" label="TPL_CP_FORM_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_border" label="TPL_CP_FORM_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_radius" label="TPL_CP_FORM_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_form_border_width" label="TPL_CP_FORM_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="8" step="1" />
+        <field name="cp_form_pad_x" label="TPL_CP_FORM_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_form_pad_y" label="TPL_CP_FORM_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_form_size" label="TPL_CP_FORM_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_form_label" label="TPL_CP_FORM_LABEL" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_label_weight" label="TPL_CP_FORM_LABEL_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="100" max="900" step="100" />
+        <field name="cp_form_placeholder" label="TPL_CP_FORM_PLACEHOLDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_focus_border" label="TPL_CP_FORM_FOCUS_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_focus_ring" label="TPL_CP_FORM_FOCUS_RING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_focus_width" label="TPL_CP_FORM_FOCUS_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="1" max="8" step="1" />
+        <field name="cp_form_disabled_bg" label="TPL_CP_FORM_DISABLED_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_disabled_fg" label="TPL_CP_FORM_DISABLED_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_group_bg" label="TPL_CP_FORM_GROUP_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_group_fg" label="TPL_CP_FORM_GROUP_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_check_border" label="TPL_CP_FORM_CHECK_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_check_bg" label="TPL_CP_FORM_CHECK_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_invalid" label="TPL_CP_FORM_INVALID" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_valid" label="TPL_CP_FORM_VALID" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_form_gap" label="TPL_CP_FORM_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+        <field name="cp_form_textarea_height" label="TPL_CP_FORM_TEXTAREA_HEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="32" max="600" step="1" />
+      </fieldset>
+      <fieldset name="table_design" label="TPL_CP_TABLE_DESIGN">
+        <field name="cp_table_bg" label="TPL_CP_TABLE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_fg" label="TPL_CP_TABLE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_head_bg" label="TPL_CP_TABLE_HEAD_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_head_fg" label="TPL_CP_TABLE_HEAD_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_border" label="TPL_CP_TABLE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_border_width" label="TPL_CP_TABLE_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="8" step="1" />
+        <field name="cp_table_stripe_bg" label="TPL_CP_TABLE_STRIPE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_stripe_fg" label="TPL_CP_TABLE_STRIPE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_hover_bg" label="TPL_CP_TABLE_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_hover_fg" label="TPL_CP_TABLE_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_table_pad_x" label="TPL_CP_TABLE_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_table_pad_y" label="TPL_CP_TABLE_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_table_size" label="TPL_CP_TABLE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_table_head_weight" label="TPL_CP_TABLE_HEAD_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="100" max="900" step="100" />
+        <field name="cp_table_stripe_mode" label="TPL_CP_TABLE_STRIPE_MODE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="list">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="native">TPL_CP_UI_NATIVE</option>
+          <option value="on">JYES</option>
+          <option value="off">JNO</option>
+        </field>
+        <field name="cp_table_hover_mode" label="TPL_CP_TABLE_HOVER_MODE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="list">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="native">TPL_CP_UI_NATIVE</option>
+          <option value="on">JYES</option>
+          <option value="off">JNO</option>
+        </field>
+      </fieldset>
+      <fieldset name="pagination_design" label="TPL_CP_PAGINATION_DESIGN">
+        <field name="cp_pagination_bg" label="TPL_CP_PAGINATION_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_fg" label="TPL_CP_PAGINATION_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_border" label="TPL_CP_PAGINATION_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_border_width" label="TPL_CP_PAGINATION_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="8" step="1" />
+        <field name="cp_pagination_radius" label="TPL_CP_PAGINATION_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_pagination_hover_bg" label="TPL_CP_PAGINATION_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_hover_fg" label="TPL_CP_PAGINATION_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_active_bg" label="TPL_CP_PAGINATION_ACTIVE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_active_fg" label="TPL_CP_PAGINATION_ACTIVE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_disabled_bg" label="TPL_CP_PAGINATION_DISABLED_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_disabled_fg" label="TPL_CP_PAGINATION_DISABLED_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pagination_gap" label="TPL_CP_PAGINATION_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="30" step="1" />
+        <field name="cp_pagination_pad_x" label="TPL_CP_PAGINATION_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_pagination_pad_y" label="TPL_CP_PAGINATION_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_pagination_size" label="TPL_CP_PAGINATION_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_pagination_focus" label="TPL_CP_PAGINATION_FOCUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+      </fieldset>
+      <fieldset name="message_design" label="TPL_CP_MESSAGE_DESIGN">
+        <field name="cp_msg_success_bg" label="TPL_CP_MSG_SUCCESS_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_success_fg" label="TPL_CP_MSG_SUCCESS_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_success_border" label="TPL_CP_MSG_SUCCESS_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_info_bg" label="TPL_CP_MSG_INFO_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_info_fg" label="TPL_CP_MSG_INFO_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_info_border" label="TPL_CP_MSG_INFO_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_warning_bg" label="TPL_CP_MSG_WARNING_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_warning_fg" label="TPL_CP_MSG_WARNING_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_warning_border" label="TPL_CP_MSG_WARNING_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_danger_bg" label="TPL_CP_MSG_DANGER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_danger_fg" label="TPL_CP_MSG_DANGER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_danger_border" label="TPL_CP_MSG_DANGER_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_msg_radius" label="TPL_CP_MSG_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_msg_border_width" label="TPL_CP_MSG_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="8" step="1" />
+        <field name="cp_msg_padding" label="TPL_CP_MSG_PADDING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_msg_size" label="TPL_CP_MSG_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_msg_gap" label="TPL_CP_MSG_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="tab_design" label="TPL_CP_TAB_DESIGN">
+        <field name="cp_tabs_bar_bg" label="TPL_CP_TABS_BAR_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_bg" label="TPL_CP_TABS_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_fg" label="TPL_CP_TABS_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_hover_bg" label="TPL_CP_TABS_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_hover_fg" label="TPL_CP_TABS_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_active_bg" label="TPL_CP_TABS_ACTIVE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_active_fg" label="TPL_CP_TABS_ACTIVE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_indicator" label="TPL_CP_TABS_INDICATOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_border" label="TPL_CP_TABS_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_radius" label="TPL_CP_TABS_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_tabs_pad_x" label="TPL_CP_TABS_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_tabs_pad_y" label="TPL_CP_TABS_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_tabs_panel_bg" label="TPL_CP_TABS_PANEL_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_panel_fg" label="TPL_CP_TABS_PANEL_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_tabs_panel_pad" label="TPL_CP_TABS_PANEL_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+      </fieldset>
+      <fieldset name="accordion_design" label="TPL_CP_ACCORDION_DESIGN">
+        <field name="cp_acc_bg" label="TPL_CP_ACC_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_fg" label="TPL_CP_ACC_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_hover_bg" label="TPL_CP_ACC_HOVER_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_hover_fg" label="TPL_CP_ACC_HOVER_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_open_bg" label="TPL_CP_ACC_OPEN_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_open_fg" label="TPL_CP_ACC_OPEN_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_border" label="TPL_CP_ACC_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_border_width" label="TPL_CP_ACC_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="8" step="1" />
+        <field name="cp_acc_radius" label="TPL_CP_ACC_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_acc_pad_x" label="TPL_CP_ACC_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_acc_pad_y" label="TPL_CP_ACC_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_acc_panel_bg" label="TPL_CP_ACC_PANEL_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_panel_fg" label="TPL_CP_ACC_PANEL_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_acc_panel_pad" label="TPL_CP_ACC_PANEL_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+      </fieldset>
+      <fieldset name="badge_progress_design" label="TPL_CP_BADGE_PROGRESS_DESIGN">
+        <field name="cp_badge_bg" label="TPL_CP_BADGE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_badge_fg" label="TPL_CP_BADGE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_badge_radius" label="TPL_CP_BADGE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_badge_size" label="TPL_CP_BADGE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_badge_weight" label="TPL_CP_BADGE_WEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="100" max="900" step="100" />
+        <field name="cp_badge_pad_x" label="TPL_CP_BADGE_PAD_X" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="30" step="1" />
+        <field name="cp_badge_pad_y" label="TPL_CP_BADGE_PAD_Y" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="30" step="1" />
+        <field name="cp_progress_bg" label="TPL_CP_PROGRESS_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_progress_bar" label="TPL_CP_PROGRESS_BAR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_progress_fg" label="TPL_CP_PROGRESS_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_progress_height" label="TPL_CP_PROGRESS_HEIGHT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="60" step="1" />
+        <field name="cp_progress_radius" label="TPL_CP_PROGRESS_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="content_design" label="TPL_CP_CONTENT_DESIGN">
+        <field name="cp_quote_bg" label="TPL_CP_QUOTE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_quote_fg" label="TPL_CP_QUOTE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_quote_border" label="TPL_CP_QUOTE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_quote_border_width" label="TPL_CP_QUOTE_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="12" step="1" />
+        <field name="cp_quote_radius" label="TPL_CP_QUOTE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_quote_pad" label="TPL_CP_QUOTE_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+        <field name="cp_quote_size" label="TPL_CP_QUOTE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="48" step="1" />
+        <field name="cp_quote_cite" label="TPL_CP_QUOTE_CITE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pre_bg" label="TPL_CP_PRE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pre_fg" label="TPL_CP_PRE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pre_border" label="TPL_CP_PRE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_pre_radius" label="TPL_CP_PRE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+        <field name="cp_pre_pad" label="TPL_CP_PRE_PAD" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+        <field name="cp_pre_size" label="TPL_CP_PRE_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="32" step="1" />
+        <field name="cp_inline_code_bg" label="TPL_CP_INLINE_CODE_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_inline_code_fg" label="TPL_CP_INLINE_CODE_FG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_list_marker" label="TPL_CP_LIST_MARKER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_list_spacing" label="TPL_CP_LIST_SPACING" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="30" step="1" />
+        <field name="cp_list_indent" label="TPL_CP_LIST_INDENT" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="80" step="1" />
+        <field name="cp_content_divider" label="TPL_CP_CONTENT_DIVIDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_content_divider_width" label="TPL_CP_CONTENT_DIVIDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="12" step="1" />
+        <field name="cp_content_divider_gap" label="TPL_CP_CONTENT_DIVIDER_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="80" step="1" />
+        <field name="cp_content_image_radius" label="TPL_CP_CONTENT_IMAGE_RADIUS" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="60" step="1" />
+        <field name="cp_content_image_border" label="TPL_CP_CONTENT_IMAGE_BORDER" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_content_image_border_width" label="TPL_CP_CONTENT_IMAGE_BORDER_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="12" step="1" />
+        <field name="cp_content_image_shadow" label="TPL_CP_CONTENT_IMAGE_SHADOW" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="list">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="none">TPL_CP_HEADER_SHADOW_NONE</option>
+          <option value="soft">TPL_CP_HEADER_SHADOW_SOFT</option>
+          <option value="medium">TPL_CP_HEADER_SHADOW_MEDIUM</option>
+          <option value="strong">TPL_CP_HEADER_SHADOW_STRONG</option>
+        </field>
+        <field name="cp_caption_color" label="TPL_CP_CAPTION_COLOR" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="color" />
+        <field name="cp_caption_size" label="TPL_CP_CAPTION_SIZE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="8" max="40" step="1" />
+        <field name="cp_caption_gap" label="TPL_CP_CAPTION_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" type="number" min="0" max="40" step="1" />
+      </fieldset>
+      <fieldset name="design_profiles" label="TPL_CP_DESIGN_PROFILES">
+        <field name="cp_profile_library" type="cpprofiles" validate="cpprofile" label="TPL_CP_DESIGN_PROFILES" hiddenLabel="true" default="" />
+      </fieldset>
+    </fields>
+  </config>
+</extension>

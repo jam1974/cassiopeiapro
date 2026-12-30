@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "cassiopeia_pro",
+  "version": "1.0.0-rc.1",
+  "description": "Cassiopeia Pro assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "cassiopeia-pro.control-center",
+      "type": "script",
+      "uri": "media/templates/site/cassiopeia_pro/js/control-center.js",
+      "version": "1.0.0-rc.1",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "cassiopeia-pro.control-center",
+      "type": "style",
+      "uri": "media/templates/site/cassiopeia_pro/css/control-center.css",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "name": "cassiopeia-pro.profiles",
+      "type": "script",
+      "uri": "media/templates/site/cassiopeia_pro/js/profiles.js",
+      "version": "1.0.0-rc.1",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "cassiopeia-pro.profiles",
+      "type": "style",
+      "uri": "media/templates/site/cassiopeia_pro/css/profiles.css",
+      "version": "1.0.0-rc.1"
+    },
+    {
+      "name": "template.cassiopeia-pro.variants",
+      "type": "style",
+      "uri": "media/templates/site/cassiopeia_pro/css/variants.css",
+      "version": "auto"
+    }
+  ]
+}

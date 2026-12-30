@@ -1,0 +1,23 @@
+{
+  "joomla": "6.2.2",
+  "source": "https://github.com/joomla/joomla-cms/tree/6.2.2",
+  "files": {
+    "components/com_contact/tmpl/contact/default.php": "84a4840bc109dee91376bb81d56b9e96bf2edd7c8ae1e89d5011a5451be049ce",
+    "components/com_contact/tmpl/contact/default.xml": "caeb6eed5d675ea7a51d5dabeca5f86a08937d017f51011c989518f800b1934e",
+    "components/com_content/tmpl/article/default.php": "5b357bffdffee3a3a04ee2dfa350f98a3d585faf6d461fb4271ef031a8437fd6",
+    "components/com_content/tmpl/article/default.xml": "dcfba1cf7e08d0a6f3b57ffd825dd61e29ded759112047fe8a139218566383c8",
+    "components/com_content/tmpl/category/blog.php": "c52583998772a1e9aa06f594ef949d8610589c6c5ebc9d8fd3bc31cece6c164a",
+    "components/com_content/tmpl/category/blog.xml": "0e6c355ff511c89e658bc61bc26db0c709fd45ba0a1d37403e55659aa29c8d98",
+    "components/com_content/tmpl/category/default.php": "2d0552d86c9ae010ef86b2a7490768bbb4e26db00edf8cc4533fa61f0abba875",
+    "components/com_content/tmpl/category/default.xml": "861555ca5353ff70d1ccc94090d566a97d5b5c6c30280bc714cd5c225d582bbc",
+    "components/com_content/tmpl/featured/default.php": "b2db4ba54bf80486c7acba9acda9fc1b969ab3240aa38b0324571ac0e7988e7a",
+    "components/com_content/tmpl/featured/default.xml": "bc4b86535f0af308c419cee8fac6c5c4c4fab89f65706f5aacf539170f196077",
+    "modules/mod_articles/tmpl/default.php": "db8a5a43df87dd95ef4783f9bc88f97b561f5d078564e4f24ae46528e84f5365",
+    "modules/mod_custom/tmpl/default.php": "a1fa2a154acc5d87c6f66e9c09de007c4c2d0967793cdf39ed158f5616687df0",
+    "modules/mod_login/tmpl/default.php": "0de579b1c4bf5b761cd404eafe2a81f9585108c99f8c6ea7737836701e2374d3",
+    "modules/mod_login/tmpl/default_logout.php": "885f449ae40ffdcec3ebea20220de50155d715b6eb369af7a1a7de110da78c36",
+    "modules/mod_menu/tmpl/default.php": "fec5304e37340e3ed19d137305bc92cc22f43c3a620c8a16ee102627e275e8ff",
+    "templates/cassiopeia/index.php": "b2fd97b6419945ec7127d144198427400e47db1865c7a8f4da787addbc62c1d9",
+    "templates/cassiopeia/templateDetails.xml": "9d33332cf6075e3492c42d950b294efc9de03961441b6676e0445998f31cc864"
+  }
+}
