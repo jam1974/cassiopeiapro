@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <extension type="template" client="site" method="upgrade">
   <name>cassiopeia_pro</name>
-  <version>1.0.0-rc.1</version>
-  <creationDate>2026-12</creationDate>
+  <version>1.0.0-rc.2</version>
+  <creationDate>2027-01</creationDate>
   <author>Oliver Jentschel</author>
   <authorEmail>kontakt@jentschel.de</authorEmail>
   <authorUrl>https://cassiopeiapro.jentschel.com</authorUrl>
@@ -105,7 +105,7 @@
           <option value="'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive">TPL_CASSIOPEIA_FONT_SYSTEM_STACK_SYSTEM_HANDWRITTEN</option>
         </field>
         <field name="noteFontScheme" type="note" description="TPL_CP_FONT_LOCAL_NOTE" class="alert alert-info" />
-        <field name="colorName" type="list" label="TPL_CASSIOPEIA_COLOR_NAME_LABEL" default="colors_standard" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
+        <field name="colorName" type="hidden" label="TPL_CASSIOPEIA_COLOR_NAME_LABEL" default="colors_standard" filter="CassiopeiaPro\Template\Site\Service\NativeStyleService::filterInput" validate="cpnative">
           <option value="colors_standard">TPL_CASSIOPEIA_COLOR_NAME_STANDARD</option>
           <option value="colors_alternative">TPL_CASSIOPEIA_COLOR_NAME_ALTERNATIVE</option>
         </field>

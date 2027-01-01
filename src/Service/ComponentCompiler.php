@@ -125,6 +125,31 @@ final class ComponentCompiler
             'background-color' => $checked, 'border-color' => $checked,
         ]);
         $cpUiEmit($cpUiBase . ' .form-check-input:not(.invalid,.is-invalid):focus', $focusRule);
+
+        // Joomla's Proof-of-Work CAPTCHA uses ALTCHA, not Bootstrap form-check-input.
+        // Set only visual variables on its host; do not touch verification or form submission.
+        $captcha = 'body.site altcha-widget';
+        $checkedContent = null;
+        if ($checked !== null) {
+            // The chosen hex color may be light or dark. Pick a readable checkmark
+            // color for widget versions which expose a success foreground variable.
+            $channels = [];
+            foreach ([1, 3, 5] as $offset) {
+                $srgb = hexdec(substr($checked, $offset, 2)) / 255;
+                $channels[] = $srgb <= 0.04045 ? $srgb / 12.92 : (($srgb + 0.055) / 1.055) ** 2.4;
+            }
+            $luminance = $channels[0] * 0.2126 + $channels[1] * 0.7152 + $channels[2] * 0.0722;
+            $checkedContent = $luminance > 0.179 ? '#000000' : '#FFFFFF';
+        }
+        $cpUiEmit($captcha, [
+            '--altcha-color-active' => $checked,
+            '--altcha-color-success' => $checked,
+            '--altcha-color-success-content' => $checkedContent,
+            '--altcha-checkbox-native-accent-color' => $checked,
+            '--altcha-checkbox-border-color' => $cpUiGet('form_check_border', $cpUiAccent),
+            'accent-color' => $checked,
+        ]);
+        $cpUiEmit($captcha . ' input[type="checkbox"]', ['accent-color' => $checked]);
         $invalid = $cpUiGet('form_invalid');
         $valid = $cpUiGet('form_valid');
         $cpUiEmit(

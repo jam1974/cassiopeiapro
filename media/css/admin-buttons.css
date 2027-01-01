@@ -1,0 +1,88 @@
+/* Cassiopeia Pro administrator UI only. Explicit pairs preserve contrast in Atum.
+   Do not affect the frontend preview, Joomla toolbar, native tabs or user.css. */
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch) {
+  --cp-admin-bg: #fff;
+  --cp-admin-fg: #263445;
+  --cp-admin-border: #758296;
+  --cp-admin-hover-bg: #e7edf5;
+  --cp-admin-primary-bg: #24538c;
+  --cp-admin-primary-fg: #fff;
+  --cp-admin-primary-hover: #183e70;
+  --cp-admin-danger-fg: #a52232;
+  --cp-admin-danger-bg: #fff0f2;
+  --cp-admin-muted-bg: #e4e9ef;
+  --cp-admin-muted-fg: #566274;
+  --cp-admin-focus: #24538c;
+  --cp-admin-star: #805500;
+}
+:is([data-bs-theme="dark"],[data-color-scheme="dark"])
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch) {
+  --cp-admin-bg: #202b3b;
+  --cp-admin-fg: #edf2f8;
+  --cp-admin-border: #8597ac;
+  --cp-admin-hover-bg: #35475f;
+  --cp-admin-primary-bg: #a7cdfc;
+  --cp-admin-primary-fg: #122541;
+  --cp-admin-primary-hover: #c3dffe;
+  --cp-admin-danger-fg: #ffb9c1;
+  --cp-admin-danger-bg: #512732;
+  --cp-admin-muted-bg: #303c4c;
+  --cp-admin-muted-fg: #b7c2d0;
+  --cp-admin-focus: #b4d7ff;
+  --cp-admin-star: #ffd26b;
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch) :is(.btn,.cp-cc-category,.cp-cc-quick-button) {
+  --bs-btn-color: var(--cp-admin-fg);
+  --btn-color: var(--cp-admin-fg);
+  color: var(--cp-admin-fg);
+  background-color: var(--cp-admin-bg);
+  border-color: var(--cp-admin-border);
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch)
+:is(.btn,.cp-cc-category,.cp-cc-quick-button):not(:disabled):hover {
+  color: var(--cp-admin-fg);
+  background-color: var(--cp-admin-hover-bg);
+  border-color: var(--cp-admin-focus);
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch)
+:is(.btn-primary,.btn.active,.cp-cc-quick-button.active,[aria-pressed="true"].btn:not(.cp-cc-star)) {
+  color: var(--cp-admin-primary-fg);
+  background-color: var(--cp-admin-primary-bg);
+  border-color: var(--cp-admin-primary-bg);
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch)
+:is(.btn-primary,.btn.active,.cp-cc-quick-button.active,[aria-pressed="true"].btn:not(.cp-cc-star)):not(:disabled):hover {
+  color: var(--cp-admin-primary-fg);
+  background-color: var(--cp-admin-primary-hover);
+  border-color: var(--cp-admin-primary-hover);
+}
+.cp-profile-manager .btn.btn-outline-danger {
+  color: var(--cp-admin-danger-fg);
+  background-color: var(--cp-admin-bg);
+  border-color: var(--cp-admin-danger-fg);
+}
+.cp-profile-manager .btn.btn-outline-danger:not(:disabled):hover {
+  color: var(--cp-admin-danger-fg);
+  background-color: var(--cp-admin-danger-bg);
+  border-color: var(--cp-admin-danger-fg);
+}
+.cp-cc .btn.cp-cc-star[aria-pressed="true"]:not(:disabled) {
+  color: var(--cp-admin-star);
+  border-color: var(--cp-admin-star);
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch)
+:is(.btn,.cp-cc-category,.cp-cc-quick-button):focus-visible {
+  outline: 2px solid var(--cp-admin-focus);
+  outline-offset: 2px;
+}
+:is(.cp-cc,.cp-profile-manager,.cp-cc-mode-switch)
+:is(.btn,.cp-cc-category,.cp-cc-quick-button):is(:disabled,.disabled) {
+  color: var(--cp-admin-muted-fg);
+  background-color: var(--cp-admin-muted-bg);
+  border-color: var(--cp-admin-border);
+  opacity: 1;
+}
+.cp-cc .cp-cc-state.cp-cc-changed,
+.cp-cc .cp-cc-category-changes {
+  color: var(--cp-admin-focus);
+}
