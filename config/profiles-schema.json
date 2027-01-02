@@ -2515,6 +2515,58 @@
       "min": 0.0,
       "max": 40.0,
       "step": 1.0
+    },
+    "cp_ov_card_readmore": {
+      "kind": "choice",
+      "options": [
+        "",
+        "bottom",
+        "natural"
+      ]
+    },
+    "cp_ov_row_image_side": {
+      "kind": "choice",
+      "options": [
+        "",
+        "start",
+        "end"
+      ]
+    },
+    "cp_ov_row_image_width": {
+      "kind": "number",
+      "min": 20.0,
+      "max": 50.0,
+      "step": 1.0
+    },
+    "cp_ov_compact_thumb": {
+      "kind": "number",
+      "min": 60.0,
+      "max": 300.0,
+      "step": 1.0
+    },
+    "cp_ov_compact_gap": {
+      "kind": "number",
+      "min": 0.0,
+      "max": 40.0,
+      "step": 1.0
+    },
+    "cp_ov_metadata_gap": {
+      "kind": "number",
+      "min": 0.0,
+      "max": 40.0,
+      "step": 1.0
+    },
+    "cp_ov_contact_width": {
+      "kind": "number",
+      "min": 25.0,
+      "max": 60.0,
+      "step": 1.0
+    },
+    "cp_ov_callout_width": {
+      "kind": "number",
+      "min": 0.0,
+      "max": 16.0,
+      "step": 1.0
     }
   },
   "presets": [

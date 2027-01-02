@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <extension type="template" client="site" method="upgrade">
   <name>cassiopeia_pro</name>
-  <version>1.0.0-rc.2</version>
+  <version>1.0.0-rc.3</version>
   <creationDate>2027-01</creationDate>
   <author>Oliver Jentschel</author>
   <authorEmail>kontakt@jentschel.de</authorEmail>
@@ -838,6 +838,22 @@
           <option value="1">TPL_CP_MOBILE_OV_COLS_1</option>
           <option value="2">TPL_CP_MOBILE_OV_COLS_2</option>
         </field>
+        <field name="cp_ov_card_readmore" type="list" label="TPL_CP_OV_CARD_READMORE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="bottom">TPL_CP_OV_CARD_READMORE_BOTTOM</option>
+          <option value="natural">TPL_CP_OV_CARD_READMORE_NATURAL</option>
+        </field>
+        <field name="cp_ov_row_image_side" type="list" label="TPL_CP_OV_ROW_IMAGE_SIDE" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="">
+          <option value="">TPL_CP_INHERIT</option>
+          <option value="start">TPL_CP_OV_ROW_IMAGE_SIDE_START</option>
+          <option value="end">TPL_CP_OV_ROW_IMAGE_SIDE_END</option>
+        </field>
+        <field name="cp_ov_row_image_width" type="number" label="TPL_CP_OV_ROW_IMAGE_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="20" max="50" step="1" />
+        <field name="cp_ov_compact_thumb" type="number" label="TPL_CP_OV_COMPACT_THUMB" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="60" max="300" step="1" />
+        <field name="cp_ov_compact_gap" type="number" label="TPL_CP_OV_COMPACT_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_ov_metadata_gap" type="number" label="TPL_CP_OV_METADATA_GAP" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="40" step="1" />
+        <field name="cp_ov_contact_width" type="number" label="TPL_CP_OV_CONTACT_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="25" max="60" step="1" />
+        <field name="cp_ov_callout_width" type="number" label="TPL_CP_OV_CALLOUT_WIDTH" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" min="0" max="16" step="1" />
       </fieldset>
       <fieldset name="tag_design" label="TPL_CP_TAG_DESIGN">
         <field name="cp_tag_bg" type="color" label="TPL_CP_TAG_BG" filter="CassiopeiaPro\Template\Site\Service\DesignSchema::filterInput" validate="cpdesign" default="" />

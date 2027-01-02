@@ -5,7 +5,8 @@
 \defined('_JEXEC') or die;
 
 $cpPreviousLayout = $this->getLayout();
-$this->setLayout(($this->params->get('layout_type') === 'blog' ? 'blog' : 'default'));
+// This menu layout represents a category blog, never the category list.
+$this->setLayout('blog');
 try {
     $cpLayoutOutput = $this->loadTemplate();
 } finally {

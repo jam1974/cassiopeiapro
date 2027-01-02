@@ -92,7 +92,7 @@ final class CssCacheService
             'older' => 0,
             'pathSafe' => $base !== null && ($resolved !== null || (!file_exists($directory) && !is_link($directory))),
             'userCss' => is_file(JPATH_ROOT . '/media/templates/site/cassiopeia_pro/css/user.css'),
-            'version' => '1.0.0-rc.2',
+            'version' => '1.0.0-rc.3',
         ];
 
         if ($resolved !== null) {
